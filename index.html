@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>FreshFlow | Premium Groceries</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="nav-container">
+            <div class="nav-left" onclick="app.switchView('home')">
+                <span class="logo">FreshFlow</span>
+                <div class="location-selector" onclick="app.detectLocation()" title="Click to refresh location">
+                    <span class="icon">📍</span>
+                    <span class="location-text" id="location-text">Detecting location... <span
+                            class="loader"></span></span>
+                </div>
+            </div>
+
+            <div class="nav-center">
+                <div class="search-bar">
+                    <span class="icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search for groceries, snacks, etc...">
+                </div>
+            </div>
+
+            <div class="nav-right">
+                <button class="cart-btn" onclick="app.toggleCart()">
+                    <span class="icon">🛒</span>
+                    <span class="cart-badge" id="cart-badge">0</span>
+                    <span class="cart-total" id="nav-cart-total">₹0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="view-home" class="view-section active">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Groceries delivered in 10 minutes.</h1>
+                <p>Fresh produce, daily essentials, and more straight to your door.</p>
+            </div>
+        </section>
+
+        <section class="categories-container">
+            <div class="categories" id="category-list">
+            </div>
+        </section>
+
+        <section class="products-section">
+            <div class="section-header">
+                <h2 id="current-category-title">Bestsellers</h2>
+            </div>
+            <div class="product-grid" id="product-grid">
+            </div>
+        </section>
+    </main>
+
+    <main id="view-checkout" class="view-section hidden">
+        <div class="checkout-container">
+            <div class="checkout-form-section">
+                <h2>Checkout</h2>
+                <form id="checkout-form" onsubmit="app.placeOrder(event)">
+                    <div class="form-group">
+                        <label>Delivery Address</label>
+                        <textarea required placeholder="Flat 4B, FreshFlow Apartments, Madhapur, Hyderabad, 500081"
+                            rows="3"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" required placeholder="Rahul Kumar">
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" required placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Delivery Slot</label>
+                        <select required>
+                            <option value="now">Deliver Now (10-15 mins)</option>
+                            <option value="later">Today, 5:00 PM - 6:00 PM</option>
+                            <option value="tomorrow">Tomorrow, 9:00 AM - 10:00 AM</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Payment Method</label>
+                        <div class="payment-methods">
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="upi" checked> UPI (GPay, PhonePe, Paytm)
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="card"> Credit/Debit Card
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="payment" value="cod"> Cash on Delivery
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary btn-block btn-large">Place Order</button>
+                </form>
+            </div>
+            <div class="checkout-summary-section">
+                <h3>Order Summary</h3>
+                <div id="checkout-items-list"></div>
+                <div class="cart-summary checkout-summary-totals">
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="view-success" class="view-section hidden">
+        <div class="success-container">
+            <div class="success-icon">✨</div>
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order <strong id="order-id-display"></strong> has been confirmed.</p>
+            <p class="delivery-eta">Arriving in approx. 12 minutes.</p>
+            <button class="btn-primary" onclick="app.switchView('home')">Continue Shopping</button>
+        </div>
+    </main>
+
+    <div class="cart-overlay" id="cart-overlay" onclick="app.toggleCart()"></div>
+    <aside class="cart-drawer" id="cart-drawer">
+        <div class="cart-header">
+            <h2>Your Cart</h2>
+            <button class="close-btn" onclick="app.toggleCart()">✕</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+        </div>
+        <div class="cart-footer">
+            <div class="coupon-section">
+                <input type="text" id="coupon-input" placeholder="Promo code (Try FRESH10)">
+                <button onclick="app.applyCoupon()" class="btn-secondary">Apply</button>
+            </div>
+            <div class="cart-summary" id="cart-summary">
+            </div>
+            <button class="btn-primary btn-block btn-checkout" onclick="app.goToCheckout()">
+                Proceed to Checkout
+            </button>
+        </div>
+    </aside>
+
+    <div class="modal-overlay" id="product-modal-overlay" onclick="app.closeProductModal(event)">
+        <div class="product-modal" id="product-modal">
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
